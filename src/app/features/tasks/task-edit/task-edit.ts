@@ -10,11 +10,14 @@ import { TaskItem } from '../../../core/services/task-service';
 export class TaskEdit {
   @Input() task!: TaskItem;
 
-  @Output() save = new EventEmitter<string>();
+  @Output() save = new EventEmitter<any>();
   @Output() cancel = new EventEmitter<void>();
 
   onSave(newTitle: string) {
-    this.save.emit(newTitle);
+    if (!newTitle.trim()) {
+      return;
+    }
+    this.save.emit({ id: this.task.id, title: newTitle });
   }
 
   onCancel() {

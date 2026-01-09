@@ -64,4 +64,13 @@ export class TaskService {
     );
     this.tasksSubject.next(updatedTasks);
   }
+
+  clearTasks(): void {
+    this.tasksSubject.next([]);
+    // this.nextId = 1;
+  }
+
+  getTasks(): TaskItem[] {
+    return this.tasksSubject.value;
+  }
 }
