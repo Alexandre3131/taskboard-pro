@@ -1,0 +1,7 @@
+<div class="task-edit">
+    <h3>Édition de la tâche</h3>
+    <input #editInput [value]="task.title"/>
+    
+    <button (click)="onSave(editInput.value)">Sauvegarder</button>
+    <button (click)="onCancel()">Annuler</button>
+</div>

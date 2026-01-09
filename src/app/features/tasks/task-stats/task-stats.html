@@ -1,0 +1,16 @@
+@if (stats$ | async; as stats) {
+    <div class="stats-container">
+    <h3>Tableau de bord</h3>
+    <ul>
+        <li>Total : <strong>{{ stats.total }}</strong></li>
+        <li>En cours : <strong>{{ stats.pending }}</strong></li>
+        <li>Terminées : <strong>{{ stats.completed }}</strong></li>
+        <li>
+        Progression : 
+        <strong>{{ stats.percentage | number:'1.0-0' }}%</strong>
+        </li>
+    </ul>
+    </div>
+} @else {
+    <p>Chargement des statistiques...</p>
+}

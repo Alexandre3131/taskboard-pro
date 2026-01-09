@@ -1,0 +1,7 @@
+@if (message$ | async; as msg) {
+    @if (msg) {
+    <div class="snackbar">
+        {{ msg }}
+    </div>
+    }
+}

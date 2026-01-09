@@ -1,0 +1,38 @@
+<h2>Liste des tâches</h2>
+
+<div class="add-task">
+  <input #taskInput placeholder="Nouvelle tâche" (keyup.enter)="addTask(taskInput.value); taskInput.value = ''"/>
+  <button (click)="addTask(taskInput.value); taskInput.value = ''">
+    Ajouter
+  </button>
+</div>
+
+@if (tasks$ | async; as tasks) {
+  <ul>
+    @for (t of tasks; track t.id) {
+      <li>
+        <span [style.text-decoration]="t.completed ? 'line-through' : 'none'">{{ t.title }}</span>
+        <button (click)="editTask(t)">Éditer</button>
+        <button (click)="highlight(t)">Mettre en avant</button>
+        <button (click)="deleteTask(t.id)">
+            Supprimer
+        </button>
+        <button (click)="finishTask(t.id)" [disabled]="t.completed">
+            {{ t.completed ? 'Terminée' : 'Terminer' }}
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Chargement...</p>
+}
+
+<hr>
+
+<div #highlightContainer></div>
+<div #editContainer></div>
+
+<h2>Statistiques des tâches</h2>
+
+<app-task-stats></app-task-stats>
+<app-notifications-page></app-notifications-page>

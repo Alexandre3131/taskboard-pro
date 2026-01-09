@@ -1,17 +1,5 @@
-<h2>Accueil</h2>
-<p>Bienvenue sur la page d'accueil.</p>
-
-<h2>Mes tâches</h2>
-<input #taskInput placeholder="Nouvelle tâche" />
-<button (click)="addTask(taskInput.value); taskInput.value = '';">Ajouter</button>
-
-@if (tasks$ | async; as tasks) {
-  <ul>
-    @for (task of tasks; track task.id) {
-      <li>{{ task.title }}</li>
-    }
-  </ul>
-} @else {
-  <p>Chargement...</p>
-}
-<p>Temps écoulé : {{ count / 2 }} secondes</p>
+<div class="welcome">
+  <h1>Bienvenue sur TaskBoard Pro</h1>
+  <p>Gérez vos tâches efficacement</p>
+  <a routerLink="/tasks">Voir mes tâches</a>
+</div>
