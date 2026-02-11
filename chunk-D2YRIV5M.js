@@ -1,0 +1,1 @@
+import{Aa as a,Sa as n,Ta as p,fb as i}from"./chunk-2NM7CLR4.js";var e=class o{static \u0275fac=function(t){return new(t||o)};static \u0275cmp=a({type:o,selectors:[["app-about-page"]],decls:2,vars:0,template:function(t,r){t&1&&(n(0,"p"),i(1,"about-page works!"),p())},encapsulation:2,changeDetection:0})};var g=[{path:"",component:e}];export{g as ABOUT_ROUTES};
