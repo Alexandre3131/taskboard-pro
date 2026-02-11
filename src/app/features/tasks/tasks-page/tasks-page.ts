@@ -1,35 +1,33 @@
-import { Component, inject, ViewChild, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TaskItem, TaskService } from '../../../core/services/task-service';
 import { AsyncPipe } from '@angular/common';
 import { TaskHighlight } from '../task-highlight/task-highlight';
-import { TaskEdit } from '../task-edit/task-edit';
 import { TaskStats } from '../task-stats/task-stats';
 import { NotificationsPage } from "../../notifications/notifications-page/notifications-page";
+import { TaskEdit } from '../task-edit/task-edit';
 
 @Component({
   selector: 'app-tasks-page',
-  imports: [AsyncPipe, TaskStats, NotificationsPage],
+  imports: [AsyncPipe, TaskStats, NotificationsPage, TaskHighlight, TaskEdit],
   templateUrl: './tasks-page.html',
   styleUrl: './tasks-page.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TasksPage {
-  @ViewChild('highlightContainer', { read: ViewContainerRef})
-  container!: ViewContainerRef;
-
-  @ViewChild('editContainer', { read: ViewContainerRef})
-  editContainer!: ViewContainerRef;
-
-  highlight(task: TaskItem) {
-    this.container.clear();
-    const ref = this.container.createComponent(TaskHighlight);
-    ref.instance.title = task.title;
-  }
-
   private taskService = inject(TaskService);
   tasks$ = this.taskService.tasks$;
 
+  highlightedTask: TaskItem | null = null;
+  editingTask: TaskItem | null = null;
+
   addTask(title: string) {
-    this.taskService.addTask(title).subscribe();
+    if (title.trim()) {
+      this.taskService.addTask(title).subscribe();
+    }
+  }
+
+  highlight(task: TaskItem): void {
+    this.highlightedTask = task;
   }
 
   deleteTask(id: number) {
@@ -40,18 +38,16 @@ export class TasksPage {
     this.taskService.finishTask(id);
   }
 
-  editTask(task: TaskItem) {
-    this.editContainer.clear();
-    const ref = this.editContainer.createComponent(TaskEdit);
-    ref.instance.task = task;
+  editTask(task: TaskItem): void {
+    this.editingTask = task;
+  }
 
-    ref.instance.save.subscribe((newTitle: string) => {
-      this.taskService.updateTask(task.id, newTitle);
-      this.editContainer.clear();
-    });
+  updateTask(data: { id: number; title: string }): void {
+    this.taskService.updateTask(data.id, data.title);
+    this.editingTask = null;
+  }
 
-    ref.instance.cancel.subscribe(() => {
-      this.editContainer.clear();
-    });
+  cancelEdit(): void {
+    this.editingTask = null;
   }
 }

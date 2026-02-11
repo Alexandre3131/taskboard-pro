@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TaskService } from '../../../core/services/task-service';
 import { map } from 'rxjs';
 import { AsyncPipe, DecimalPipe } from '@angular/common';
@@ -8,6 +8,7 @@ import { AsyncPipe, DecimalPipe } from '@angular/common';
   imports: [AsyncPipe, DecimalPipe],
   templateUrl: './task-stats.html',
   styleUrl: './task-stats.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskStats {
    private taskService = inject(TaskService);

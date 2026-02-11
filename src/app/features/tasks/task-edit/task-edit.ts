@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { TaskItem } from '../../../core/services/task-service';
 
 @Component({
@@ -6,6 +6,7 @@ import { TaskItem } from '../../../core/services/task-service';
   imports: [],
   templateUrl: './task-edit.html',
   styleUrl: './task-edit.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskEdit {
   @Input() task!: TaskItem;

@@ -9,16 +9,16 @@
 
 @if (tasks$ | async; as tasks) {
   <ul>
-    @for (t of tasks; track t.id) {
+    @for (task of tasks; track task.id) {
       <li>
-        <span [style.text-decoration]="t.completed ? 'line-through' : 'none'">{{ t.title }}</span>
-        <button (click)="editTask(t)">Éditer</button>
-        <button (click)="highlight(t)">Mettre en avant</button>
-        <button (click)="deleteTask(t.id)">
+        <span [style.text-decoration]="task.completed ? 'line-through' : 'none'">{{ task.title }}</span>
+        <button (click)="editTask(task)">Éditer</button>
+        <button (click)="highlight(task)">Mettre en avant</button>
+        <button (click)="deleteTask(task.id)">
             Supprimer
         </button>
-        <button (click)="finishTask(t.id)" [disabled]="t.completed">
-            {{ t.completed ? 'Terminée' : 'Terminer' }}
+        <button (click)="finishTask(task.id)" [disabled]="task.completed">
+            {{ task.completed ? 'Terminée' : 'Terminer' }}
         </button>
       </li>
     }
@@ -29,8 +29,17 @@
 
 <hr>
 
-<div #highlightContainer></div>
-<div #editContainer></div>
+@if (highlightedTask) {
+    <div class="highlight-area">
+      <app-task-highlight [title]="highlightedTask.title"></app-task-highlight>
+    </div>
+  }
+
+@if (editingTask) {
+    <div class="edit-modal">
+      <app-task-edit [task]="editingTask" (save)="updateTask($event)" (cancel)="cancelEdit()"></app-task-edit>
+    </div>
+  }
 
 <h2>Statistiques des tâches</h2>
 

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Notification } from '../../../core/services/notification';
 import { AsyncPipe } from '@angular/common';
 
@@ -7,6 +7,7 @@ import { AsyncPipe } from '@angular/common';
   imports: [AsyncPipe],
   templateUrl: './notifications-page.html',
   styleUrl: './notifications-page.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotificationsPage {
   message$ = inject(Notification).message$;
